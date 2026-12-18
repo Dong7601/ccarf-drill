@@ -184,10 +184,9 @@ function feedbackHTML(q, order, chosenOrig) {
   const pos = orig => LETTERS[order.indexOf(orig)];
   let h = chosenOrig == null ? `<div class="verdict">解答と解説</div>` :
     `<div class="verdict ${ok ? "ok" : "ng"}">${ok ? "✅ 正解" : "❌ 不正解"}<span class="muted small" style="font-weight:400">　正解は ${pos(q.a)}</span></div>`;
-  h += `<div class="opts">${order.map((orig, i) => `<div class="opt ${orig === q.a ? "correct" : (orig === chosenOrig ? "wrong" : "")}"><span class="lb">${LETTERS[i]}</span><span>${orig === q.a ? "✓ " : (orig === chosenOrig ? "✗ " : "")}${fmt(q.o[orig])}</span></div>`).join("")}</div>`;
   h += `<div class="explain">${fmt(q.ex)}</div><h3>選択肢ごとの解説</h3><ul class="why">`;
   order.forEach((orig, i) => {
-    h += `<li class="${orig === q.a ? "c" : ""}"><b>${LETTERS[i]}${orig === q.a ? " ✓" : (orig === chosenOrig ? " ✗" : "")}</b>${fmt(q.why[orig])}</li>`;
+    h += `<li class="${orig === q.a ? "c" : ""}"><b>${LETTERS[i]}${orig === q.a ? " ✓" : (orig === chosenOrig ? " ✗" : "")}</b> <b>${fmt(q.o[orig])}</b><br>${fmt(q.why[orig])}</li>`;
   });
   h += `</ul><h3>調べ先</h3><div class="stack small">${(M.refs[q.ts] || []).map(r => `<a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])} ↗</a>`).join("")}
    <span class="muted">試験ガイド：タスクステートメント ${q.ts}「${esc(M.ts[q.ts])}」</span></div>
